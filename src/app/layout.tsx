@@ -39,17 +39,36 @@ const serif = Fredoka({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://www.sicknomads.com"),
+  metadataBase: new URL("https://www.sicknomads.com.br"),
   title: {
     default: `${SITE.name} — Viagens com autenticidade`,
     template: `%s | ${SITE.name}`,
   },
   description: SITE.shortDescription,
+  icons: {
+    icon: [{ url: "/images/logo-symbol-sol.png", type: "image/png" }],
+    apple: [{ url: "/images/logo-symbol-sol.png", type: "image/png" }],
+  },
   openGraph: {
     title: `${SITE.name} — Viagens com autenticidade`,
     description: SITE.shortDescription,
     locale: "pt_BR",
     type: "website",
+    siteName: SITE.name,
+    images: [
+      {
+        url: "/images/logo_concreta.png",
+        width: 700,
+        height: 393,
+        alt: `${SITE.name} — logo`,
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${SITE.name} — Viagens com autenticidade`,
+    description: SITE.shortDescription,
+    images: ["/images/logo_concreta.png"],
   },
 };
 

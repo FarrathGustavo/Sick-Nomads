@@ -20,7 +20,7 @@ const METRICS = [
 
 export function FinalCta() {
   return (
-    <Section className="relative overflow-hidden bg-[#0a1f10] py-24 text-white sm:py-32">
+    <Section className="relative overflow-hidden bg-[#0a1f10] py-16 text-white sm:py-24 lg:py-32">
 
       {/* Textura topográfica — bem sutil */}
       <div
@@ -51,7 +51,7 @@ export function FinalCta() {
       </div>
 
       <Container className="relative z-10">
-        <div className="grid items-center gap-16 lg:grid-cols-[1fr_auto] lg:gap-24">
+        <div className="grid items-center gap-12 lg:grid-cols-[1fr_auto] lg:gap-24">
 
           {/* ── Coluna esquerda — texto + CTA ───────────────────── */}
           <div>
@@ -75,7 +75,7 @@ export function FinalCta() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-40px" }}
               transition={{ duration: 0.6, delay: 0.07 }}
-              className="max-w-lg text-4xl font-bold leading-[1.15] text-white sm:text-5xl lg:text-[3.5rem]"
+              className="max-w-lg text-3xl font-bold leading-[1.15] text-white sm:text-5xl lg:text-[3.5rem]"
               style={{ fontFamily: "var(--font-display), var(--font-serif), system-ui, sans-serif" }}
             >
               Pronto para viver
@@ -100,13 +100,13 @@ export function FinalCta() {
               whileInView={{ opacity: 1 }}
               viewport={{ once: true }}
               transition={{ delay: 0.25, duration: 0.4 }}
-              className="mb-8 flex items-center gap-2.5"
+              className="mb-8 flex flex-wrap items-center gap-2.5"
             >
               <span className="relative flex h-2 w-2 shrink-0">
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-60" />
                 <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
               </span>
-              <span className="text-sm text-white/50 font-sans">
+              <span className="text-xs text-white/50 font-sans sm:text-sm">
                 Disponível agora · conversa sem compromisso
               </span>
             </motion.div>
@@ -123,7 +123,7 @@ export function FinalCta() {
                 href={waUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group relative inline-flex items-center gap-3 overflow-hidden rounded-lg bg-gradient-to-r from-[#F6A619] to-[#FFD700] px-8 py-4 text-sm font-bold tracking-wide text-[#1a1f16] shadow-[0_8px_32px_-8px_rgba(246,166,25,0.5)] transition-all duration-300 hover:shadow-[0_16px_48px_-8px_rgba(255,215,0,0.55)] hover:-translate-y-0.5 active:translate-y-0"
+                className="group relative inline-flex w-full items-center justify-center gap-3 overflow-hidden rounded-lg bg-gradient-to-r from-[#F6A619] to-[#FFD700] px-6 py-4 text-sm font-bold tracking-wide text-[#1a1f16] shadow-[0_8px_32px_-8px_rgba(246,166,25,0.5)] transition-all duration-300 hover:shadow-[0_16px_48px_-8px_rgba(255,215,0,0.55)] hover:-translate-y-0.5 active:translate-y-0 sm:w-auto sm:px-8"
               >
                 <span className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/25 to-transparent transition-transform duration-600 group-hover:translate-x-full" />
                 <FaWhatsapp className="relative h-4 w-4" aria-hidden />
@@ -151,11 +151,11 @@ export function FinalCta() {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, margin: "-40px" }}
             transition={{ duration: 0.7, delay: 0.18, ease: [0.16, 1, 0.3, 1] }}
-            className="flex shrink-0 flex-col divide-y divide-white/10 lg:min-w-[220px]"
+            className="mx-auto flex w-full shrink-0 flex-col items-center divide-y divide-white/10 lg:mx-0 lg:min-w-[220px] lg:items-start"
           >
             {/* Logo 3D na cor da marca */}
             <div className="pb-7">
-              <div className="relative h-80 w-80">
+              <div className="relative mx-auto h-48 w-48 sm:h-64 sm:w-64 lg:mx-0 lg:h-80 lg:w-80">
                 <LogoSymbol3D variant="gold" />
               </div>
             </div>
@@ -167,7 +167,7 @@ export function FinalCta() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: 0.28 + i * 0.1, duration: 0.45 }}
-                className="py-7 first:pt-0 last:pb-0"
+                className="py-7 text-center first:pt-0 last:pb-0 lg:text-left"
               >
                 <p
                   className="text-4xl font-bold leading-none text-[#FFD700]"

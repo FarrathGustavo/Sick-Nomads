@@ -8,28 +8,38 @@ import { FaWhatsapp, FaChevronLeft, FaChevronRight } from "react-icons/fa";
 import { TRAVEL_IDEAS, waUrlForDestination, waUrlWithText } from "@/lib/constants";
 import { Container } from "@/components/ui/Container";
 import { Section } from "@/components/ui/Section";
+import { useMediaQuery } from "@/hooks/useMediaQuery";
 
 const INTERVAL    = 4500;
 const CARD_W_PCT  = 54;   // % da largura do stage por card
+const CARD_W_PCT_MOBILE = 88;
 const SPREAD_PCT  = 85;   // % do card width de deslocamento lateral por posição
+const SPREAD_PCT_MOBILE = 92;
 const ROTATE_DEG  = 40;   // graus de rotação Y por posição
+const ROTATE_DEG_MOBILE = 28;
 const DEPTH_PX    = 200;  // px de recuo Z por posição
+const DEPTH_PX_MOBILE = 120;
 const SCALE_STEP  = 0.13; // redução de escala por posição
 const MAX_VISIBLE = 2;    // quantas posições laterais mostrar (±)
+const MAX_VISIBLE_MOBILE = 1;
 
-function getAnimate(delta: number) {
+function getAnimate(delta: number, mobile: boolean) {
   const abs = Math.abs(delta);
+  const spread = mobile ? SPREAD_PCT_MOBILE : SPREAD_PCT;
+  const rotate = mobile ? ROTATE_DEG_MOBILE : ROTATE_DEG;
+  const depth = mobile ? DEPTH_PX_MOBILE : DEPTH_PX;
   return {
-    x:       `${delta * SPREAD_PCT}%`,
-    rotateY: delta * ROTATE_DEG,
-    z:       -abs * DEPTH_PX,
+    x:       `${delta * spread}%`,
+    rotateY: delta * rotate,
+    z:       -abs * depth,
     scale:   1 - abs * SCALE_STEP,
-    opacity: abs > MAX_VISIBLE ? 0 : 1 - abs * 0.38,
+    opacity: abs > (mobile ? MAX_VISIBLE_MOBILE : MAX_VISIBLE) ? 0 : 1 - abs * 0.38,
     zIndex:  20 - abs,
   };
 }
 
 export function Possibilidades() {
+  const isMobile = useMediaQuery("(max-width: 767px)");
   const [index,  setIndex]  = useState(0);
   const [paused, setPaused] = useState(false);
   const total   = TRAVEL_IDEAS.length;
@@ -54,7 +64,7 @@ export function Possibilidades() {
 
   return (
     /* Sem overflow-hidden aqui — os cards 3D precisam sangrar lateralmente */
-    <Section id="possibilidades" className="relative bg-[#0d110a]">
+    <Section id="possibilidades" className="relative overflow-x-hidden bg-[#0d110a]">
       <Container className="relative z-10">
 
         {/* Cabeçalho */}
@@ -78,7 +88,7 @@ export function Possibilidades() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: 0.06 }}
-            className="text-3xl font-bold text-white sm:text-4xl lg:text-5xl"
+            className="text-2xl font-bold text-white sm:text-4xl lg:text-5xl"
             style={{ fontFamily: "var(--font-display), var(--font-serif), system-ui, sans-serif" }}
           >
             Possibilidades
@@ -111,7 +121,7 @@ export function Possibilidades() {
       >
         {/* Perspectiva 3-D */}
         <div
-          className="relative mx-auto h-[20rem] w-full sm:h-[26rem] lg:h-[32rem]"
+          className="relative mx-auto h-[16rem] w-full max-w-[100vw] sm:h-[26rem] lg:h-[32rem]"
           style={{ perspective: "1200px", perspectiveOrigin: "50% 50%" }}
         >
           <div className="relative h-full w-full" style={{ transformStyle: "preserve-3d" }}>
@@ -119,18 +129,19 @@ export function Possibilidades() {
               const delta    = i - index;
               const abs      = Math.abs(delta);
               const isActive = delta === 0;
+              const maxVisible = isMobile ? MAX_VISIBLE_MOBILE : MAX_VISIBLE;
 
-              if (abs > MAX_VISIBLE) return null;
+              if (abs > maxVisible) return null;
 
               return (
                 <motion.div
                   key={idea.title}
-                  animate={getAnimate(delta)}
+                  animate={getAnimate(delta, isMobile)}
                   transition={{ duration: 0.65, ease: [0.25, 0.8, 0.25, 1] }}
                   onClick={() => !isActive && go(i)}
                   className="absolute top-0 h-full overflow-hidden rounded-2xl shadow-2xl"
                   style={{
-                    width:          `${CARD_W_PCT}%`,
+                    width:          `${isMobile ? CARD_W_PCT_MOBILE : CARD_W_PCT}%`,
                     left:           0,
                     right:          0,
                     margin:         "auto",
@@ -258,7 +269,7 @@ export function Possibilidades() {
             href={waUrlForDestination(current.title)}
             target="_blank"
             rel="noopener noreferrer"
-            className="group relative inline-flex items-center gap-2.5 overflow-hidden rounded-full bg-gradient-to-r from-[#FFD700] to-[#F6A619] px-8 py-3.5 text-sm font-bold text-[#1a1f16] shadow-xl transition-all duration-300 hover:scale-105 hover:shadow-[0_20px_60px_-8px_rgba(255,215,0,0.5)] active:scale-95"
+            className="group relative inline-flex w-full max-w-sm items-center justify-center gap-2.5 overflow-hidden rounded-full bg-gradient-to-r from-[#FFD700] to-[#F6A619] px-6 py-3.5 text-sm font-bold text-[#1a1f16] shadow-xl transition-all duration-300 hover:scale-105 hover:shadow-[0_20px_60px_-8px_rgba(255,215,0,0.5)] active:scale-95 sm:w-auto sm:px-8"
           >
             <span className="absolute inset-0 bg-white/20 opacity-0 transition-opacity group-hover:opacity-100" />
             <FaWhatsapp className="h-4 w-4 transition-transform group-hover:rotate-12" />
@@ -269,7 +280,7 @@ export function Possibilidades() {
             href={waUrlWithText("Oi! Vim pelo site da Sick Nomads e quero montar um roteiro personalizado!")}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-full border-2 border-[#FFD700]/60 px-7 py-2.5 text-sm font-bold text-[#FFD700] backdrop-blur-sm transition-all duration-300 hover:border-[#FFD700] hover:bg-[#FFD700]/10"
+            className="inline-flex w-full max-w-sm items-center justify-center gap-2 rounded-full border-2 border-[#FFD700]/60 px-6 py-2.5 text-sm font-bold text-[#FFD700] backdrop-blur-sm transition-all duration-300 hover:border-[#FFD700] hover:bg-[#FFD700]/10 sm:w-auto sm:px-7"
           >
             <FaWhatsapp className="h-4 w-4" />
             Roteiro Personalizado

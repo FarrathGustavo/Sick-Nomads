@@ -26,7 +26,7 @@ export function HowItWorks() {
   return (
     <Section
       id="how-it-works"
-      className="relative overflow-hidden text-white min-h-[90vh]"
+      className="relative overflow-hidden text-white min-h-0 lg:min-h-[90vh]"
     >
       <div ref={sectionRef} className="pointer-events-none absolute inset-0" aria-hidden />
 
@@ -78,8 +78,8 @@ export function HowItWorks() {
       />
 
       {/* ── Conteúdo — duas colunas ─────────────────────────────── */}
-      <Container className="relative z-10 flex min-h-[90vh] flex-col justify-center py-24">
-        <div className="grid items-center gap-12 lg:grid-cols-[1fr_auto] lg:gap-16 xl:gap-24">
+      <Container className="relative z-10 flex flex-col justify-center py-16 sm:py-20 lg:min-h-[90vh] lg:py-24">
+        <div className="grid items-center gap-10 sm:gap-12 lg:grid-cols-[1fr_auto] lg:gap-16 xl:gap-24">
 
           {/* Coluna esquerda — texto ──────────────────────────── */}
           <div className="max-w-xl">
@@ -104,7 +104,7 @@ export function HowItWorks() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-60px" }}
               transition={{ duration: 0.6, delay: 0.07 }}
-              className="text-4xl font-bold leading-tight sm:text-5xl lg:text-6xl"
+              className="text-3xl font-bold leading-tight sm:text-5xl lg:text-6xl"
               style={{ fontFamily: "var(--font-display), var(--font-serif), system-ui, sans-serif" }}
             >
               O que somos
@@ -163,7 +163,7 @@ export function HowItWorks() {
                 href={waUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group relative inline-flex items-center gap-2.5 overflow-hidden rounded-full bg-gradient-to-r from-[#FFD700] to-[#F6A619] px-8 py-3.5 text-sm font-bold text-[#1a1f16] shadow-xl transition-all duration-300 hover:scale-105 hover:shadow-[0_20px_60px_-8px_rgba(255,215,0,0.65)] active:scale-95"
+                className="group relative inline-flex w-full items-center justify-center gap-2.5 overflow-hidden rounded-full bg-gradient-to-r from-[#FFD700] to-[#F6A619] px-6 py-3.5 text-sm font-bold text-[#1a1f16] shadow-xl transition-all duration-300 hover:scale-105 hover:shadow-[0_20px_60px_-8px_rgba(255,215,0,0.65)] active:scale-95 sm:w-auto sm:px-8"
               >
                 <span className="absolute inset-0 bg-white/20 opacity-0 transition-opacity group-hover:opacity-100" />
                 <FaWhatsapp className="h-4 w-4 transition-transform group-hover:rotate-12" />
@@ -182,7 +182,7 @@ export function HowItWorks() {
             viewport={{ once: true, margin: "-60px" }}
             transition={{ duration: 0.8, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
             style={{ y: cardY }}
-            className="mx-auto w-64 shrink-0 lg:mx-0 lg:w-72 xl:w-80"
+            className="relative mx-auto w-56 shrink-0 sm:w-64 lg:mx-0 lg:w-72 xl:w-80"
           >
             {/* Moldura dourada com offset */}
             <div

@@ -35,7 +35,7 @@ export function Header() {
       transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
       className="fixed inset-x-0 top-0 z-50 bg-gradient-to-b from-black/40 to-transparent backdrop-blur-md"
     >
-      <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-4 sm:px-6 border-b border-white/5">
+      <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6 sm:py-4 border-b border-white/5">
         {/* Logo em amarelo #FFD700 */}
         <Link href="/" className="text-[#FFD700] shrink-0" aria-label="Início">
           <Logo size="sm" />
@@ -60,10 +60,10 @@ export function Header() {
 
         {/* Menu mobile */}
         <details className="relative md:hidden group">
-          <summary className="list-none cursor-pointer rounded-full border border-white/50 bg-white/5 hover:bg-white/10 px-3 py-1.5 text-sm font-medium text-white shadow-sm backdrop-blur transition-all duration-200">
+          <summary className="list-none cursor-pointer rounded-full border border-white/50 bg-white/5 hover:bg-white/10 px-3 py-1.5 text-sm font-medium text-white shadow-sm backdrop-blur transition-all duration-200 [&::-webkit-details-marker]:hidden">
             Menu
           </summary>
-          <div className="absolute right-0 z-50 mt-2 min-w-[220px] rounded-xl border border-white/20 bg-black/85 p-3 shadow-2xl backdrop-blur-md">
+          <div className="absolute right-0 z-50 mt-2 min-w-[min(220px,calc(100vw-2rem))] rounded-xl border border-white/20 bg-black/85 p-3 shadow-2xl backdrop-blur-md">
             <ul className="flex flex-col gap-2 text-sm text-white">
               {NAV_ITEMS.map((item) => (
                 <li key={item.href}>

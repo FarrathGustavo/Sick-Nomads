@@ -6,6 +6,7 @@ import { motion } from "framer-motion";
 import { FaStar, FaQuoteLeft, FaChevronLeft, FaChevronRight } from "react-icons/fa";
 import { Container } from "@/components/ui/Container";
 import { Section } from "@/components/ui/Section";
+import { useMediaQuery } from "@/hooks/useMediaQuery";
 
 type Testimonial = {
   quote: string;
@@ -29,25 +30,23 @@ type Testimonial = {
 const ITEMS: Testimonial[] = [
   {
     quote:
-      "Saído do óbvio em todos os sentidos: grupo leve, organização impecável e lugares que eu não acharia sozinho.",
-    name: "Marina F.",
-    role: "Patagônia",
+      "Sempre é um prazer viajar com a Sick Nomads, foi uma das melhores viagens da minha vida e consegui fazer tudo que eu mais amo que é surfar, obrigado pela atenção e o cuidado que teve comigo, nunca vou esquecer dessa viagem foi sem palavras.",
+    name: "Guilherme Quental",
+    role: "Costa Rica",
     rating: 5,
-    initials: "MF",
+    initials: "GQ",
     avatarBg: "from-[#FFD700] to-[#F6A619]",
-    // TODO: substituir por foto real da Marina → /images/testimonials/marina-patagonia.jpg
-    image: "/images/possibilidades/patagonia.jpg",
+    image: "/images/experiences/costa-rica.jpg",
   },
   {
     quote:
-      "Finalmente uma viagem de aventura onde me senti incluído no ritmo — sem pressa artificial, com espaço pra respirar a paisagem.",
-    name: "Ricardo P.",
-    role: "Atacama",
+      "Tive uma ótima experiência viajando com a Sick Nomads, acertaram em tudo, destino, hospedagem, condição climática, swell, traslados, não tive que me preocupar com nada, acessoria durante toda a viagem, me senti muito bem, confortável e seguro todo o tempo! Valeu sick.",
+    name: "Alexandre Ribeiro",
+    role: "El Salvador",
     rating: 5,
-    initials: "RP",
+    initials: "AR",
     avatarBg: "from-[#646a26] to-[#8a9434]",
-    // TODO: substituir por foto real do Ricardo → /images/testimonials/ricardo-atacama.jpg
-    image: "/images/experiences/atacama.jpg",
+    image: "/images/experiences/el-salvador.jpg",
   },
   {
     quote:
@@ -107,7 +106,7 @@ function TestimonialFront({
 }) {
   return (
     <div
-      className={`relative h-full w-full overflow-hidden rounded-3xl border bg-white p-7 transition-shadow duration-500 sm:p-8 ${
+      className={`relative h-full w-full overflow-hidden rounded-3xl border bg-white p-5 transition-shadow duration-500 sm:p-7 md:p-8 ${
         isActive
           ? "border-black/5 shadow-[0_30px_80px_-20px_rgba(0,0,0,0.35)]"
           : "border-black/10 shadow-[0_15px_40px_-15px_rgba(0,0,0,0.25)]"
@@ -159,7 +158,7 @@ function TestimonialFront({
 
       {/* Quote */}
       <p
-        className="text-base leading-relaxed text-ink/90 sm:text-lg"
+        className="pb-24 text-sm leading-relaxed text-ink/90 sm:pb-28 sm:text-base md:text-lg"
         style={{
           fontFamily:
             "var(--font-display), var(--font-serif), system-ui, sans-serif",
@@ -169,7 +168,7 @@ function TestimonialFront({
       </p>
 
       {/* Autor — fixo no rodapé */}
-      <div className="absolute inset-x-7 bottom-6 flex items-center gap-3 border-t border-black/5 pt-5 sm:inset-x-8">
+      <div className="absolute inset-x-5 bottom-5 flex items-center gap-3 border-t border-black/5 pt-4 sm:inset-x-7 sm:bottom-6 sm:pt-5 md:inset-x-8">
         <div
           className={`relative flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-gradient-to-br ${t.avatarBg} text-sm font-bold text-white shadow-lg ring-2 ring-white`}
           style={{
@@ -282,6 +281,7 @@ function TestimonialBack({ t }: { t: Testimonial }) {
 }
 
 export function Testimonials() {
+  const isMobile = useMediaQuery("(max-width: 767px)");
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
   const [flipped, setFlipped] = useState(false);
@@ -394,7 +394,7 @@ export function Testimonials() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.2, duration: 0.5 }}
-            className="mt-7 flex items-center justify-center gap-8 text-sm font-sans"
+            className="mt-7 flex flex-wrap items-center justify-center gap-4 text-sm font-sans sm:gap-8"
           >
             <div className="flex items-center gap-2">
               <div className="flex">
@@ -414,8 +414,7 @@ export function Testimonials() {
 
         {/* ============== STAGE ESPACIAL ============== */}
         <div
-          className="relative mx-auto w-full"
-          style={{ maxWidth: "1100px", height: "560px" }}
+          className="relative mx-auto h-[min(440px,78svh)] w-full max-w-[1100px] overflow-hidden sm:h-[500px] md:h-[560px] md:overflow-visible"
           onMouseEnter={() => setPaused(true)}
           onMouseLeave={() => setPaused(false)}
           onTouchStart={onTouchStart}
@@ -423,7 +422,7 @@ export function Testimonials() {
         >
           {/* Halo dourado por trás do card central */}
           <div
-            className="pointer-events-none absolute left-1/2 top-1/2 h-[420px] w-[420px] -translate-x-1/2 -translate-y-1/2 opacity-50"
+            className="pointer-events-none absolute left-1/2 top-1/2 h-[280px] w-[280px] -translate-x-1/2 -translate-y-1/2 opacity-50 sm:h-[360px] sm:w-[360px] md:h-[420px] md:w-[420px]"
             aria-hidden
             style={{
               background:
@@ -438,6 +437,8 @@ export function Testimonials() {
             const isActive = offset === 0;
             const isFlipped = isActive && flipped;
 
+            if (isMobile && !isActive) return null;
+
             return (
               <motion.button
                 key={t.name}
@@ -450,23 +451,21 @@ export function Testimonials() {
                       : `Ver foto da viagem de ${t.name}`
                     : `Trazer depoimento de ${t.name} para o centro`
                 }
-                className="absolute left-1/2 top-1/2 origin-center text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFD700] focus-visible:ring-offset-2 focus-visible:ring-offset-[#f7f5ef]"
+                className="absolute left-1/2 top-1/2 w-[min(340px,calc(100vw-2.5rem))] max-w-[calc(100vw-2.5rem)] origin-center text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFD700] focus-visible:ring-offset-2 focus-visible:ring-offset-[#f7f5ef] md:w-[360px] md:max-w-[85vw]"
                 style={{
-                  width: "360px",
-                  height: "440px",
-                  marginLeft: "-180px",
-                  marginTop: "-220px",
-                  maxWidth: "85vw",
+                  height: isMobile ? "min(400px, 72svh)" : "440px",
+                  marginLeft: isMobile ? "calc(min(340px, calc(100vw - 2.5rem)) / -2)" : "-180px",
+                  marginTop: isMobile ? "calc(min(400px, 72svh) / -2)" : "-220px",
                   zIndex: pos.zIndex,
                   cursor: "pointer",
                 }}
                 animate={{
-                  x: pos.x,
-                  y: pos.y,
-                  scale: pos.scale,
-                  opacity: pos.opacity,
-                  rotate: pos.rotate,
-                  filter: `blur(${pos.blur}px)`,
+                  x: isMobile ? "0%" : pos.x,
+                  y: isMobile ? "0%" : pos.y,
+                  scale: isMobile ? 1 : pos.scale,
+                  opacity: isMobile ? 1 : pos.opacity,
+                  rotate: isMobile ? 0 : pos.rotate,
+                  filter: isMobile ? "blur(0px)" : `blur(${pos.blur}px)`,
                 }}
                 transition={{
                   duration: 0.85,
@@ -518,12 +517,12 @@ export function Testimonials() {
             );
           })}
 
-          {/* Setas — desktop */}
+          {/* Setas de navegação */}
           <button
             type="button"
             onClick={() => go(active - 1)}
             aria-label="Depoimento anterior"
-            className="group absolute left-2 top-1/2 z-40 hidden h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full border border-black/10 bg-white/90 shadow-md backdrop-blur transition-all hover:scale-110 hover:border-[#FFD700] hover:shadow-lg active:scale-95 md:flex lg:left-6"
+            className="group absolute left-1 top-1/2 z-40 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-black/10 bg-white/90 shadow-md backdrop-blur transition-all hover:scale-110 hover:border-[#FFD700] hover:shadow-lg active:scale-95 sm:left-2 sm:h-12 sm:w-12 lg:left-6"
           >
             <FaChevronLeft className="h-3.5 w-3.5 text-ink transition-colors group-hover:text-[#F6A619]" />
           </button>
@@ -531,10 +530,25 @@ export function Testimonials() {
             type="button"
             onClick={() => go(active + 1)}
             aria-label="Próximo depoimento"
-            className="group absolute right-2 top-1/2 z-40 hidden h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full border border-black/10 bg-white/90 shadow-md backdrop-blur transition-all hover:scale-110 hover:border-[#FFD700] hover:shadow-lg active:scale-95 md:flex lg:right-6"
+            className="group absolute right-1 top-1/2 z-40 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-black/10 bg-white/90 shadow-md backdrop-blur transition-all hover:scale-110 hover:border-[#FFD700] hover:shadow-lg active:scale-95 sm:right-2 sm:h-12 sm:w-12 lg:right-6"
           >
             <FaChevronRight className="h-3.5 w-3.5 text-ink transition-colors group-hover:text-[#F6A619]" />
           </button>
+        </div>
+
+        {/* Indicadores — mobile */}
+        <div className="mt-6 flex items-center justify-center gap-2 md:hidden">
+          {ITEMS.map((_, i) => (
+            <button
+              key={i}
+              type="button"
+              onClick={() => go(i)}
+              aria-label={`Ir para depoimento ${i + 1}`}
+              className={`rounded-full transition-all duration-300 ${
+                i === active ? "h-2 w-7 bg-[#FFD700]" : "h-1.5 w-1.5 bg-ink/20 hover:bg-ink/40"
+              }`}
+            />
+          ))}
         </div>
 
         {/* Trust footer */}

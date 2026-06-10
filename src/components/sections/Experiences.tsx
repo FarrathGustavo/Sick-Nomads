@@ -83,7 +83,7 @@ export function Experiences() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.22, duration: 0.4 }}
-            className="mt-6 inline-flex items-center gap-1 rounded-full bg-[#1a1f16]/10 p-1"
+            className="mt-6 flex w-full max-w-full flex-col items-stretch gap-2 rounded-2xl bg-[#1a1f16]/10 p-1.5 sm:inline-flex sm:w-auto sm:flex-row sm:items-center sm:gap-1 sm:rounded-full sm:p-1"
             role="tablist"
             aria-label="Filtrar viagens"
           >
@@ -93,7 +93,7 @@ export function Experiences() {
                 role="tab"
                 aria-selected={filter === value}
                 onClick={() => setFilter(value)}
-                className={`relative rounded-full px-5 py-1.5 text-sm font-semibold font-sans transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#646a26] ${
+                className={`relative rounded-full px-4 py-2 text-xs font-semibold font-sans transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#646a26] sm:px-5 sm:py-1.5 sm:text-sm ${
                   filter === value
                     ? "text-[#fffdf7]"
                     : "text-[#1a1f16]/60 hover:text-[#1a1f16]"

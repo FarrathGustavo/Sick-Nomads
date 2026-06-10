@@ -156,7 +156,7 @@ export function Hero() {
     <section className="relative flex min-h-[100svh] flex-col overflow-hidden bg-[#0d110a] md:flex-row">
 
       {/* ── Painel esquerdo — texto ─────────────────────────────── */}
-      <div className="relative z-10 flex flex-col items-center justify-center px-8 py-20 text-center md:w-[44%] md:min-h-[100svh] md:items-start md:px-12 md:text-left lg:px-16">
+      <div className="relative z-10 flex flex-col items-center justify-center px-4 py-14 text-center sm:px-8 sm:py-20 md:w-[44%] md:min-h-[100svh] md:items-start md:px-12 md:text-left lg:px-16">
 
         {/* Textura topográfica suave no painel */}
         <div
@@ -173,26 +173,26 @@ export function Hero() {
           transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
           className="relative flex flex-col items-center gap-5 md:items-start"
         >
-          <Logo size="xl" className="drop-shadow-lg" />
+          <Logo size="xl" className="max-w-[min(100%,280px)] drop-shadow-lg sm:max-w-[360px] lg:max-w-none" />
 
           <Badge>{SITE.tagline}</Badge>
 
           <h1
-            className="text-4xl font-bold leading-tight text-white drop-shadow-md sm:text-5xl lg:text-[3.25rem]"
+            className="text-3xl font-bold leading-tight text-white drop-shadow-md sm:text-5xl lg:text-[3.25rem]"
             style={{ fontFamily: "var(--font-display), var(--font-serif), system-ui, sans-serif" }}
           >
             Explore o mundo com autenticidade
           </h1>
 
-          <p className="max-w-sm text-base text-white/75 font-sans leading-relaxed">
+          <p className="max-w-sm text-sm text-white/75 font-sans leading-relaxed sm:text-base">
             {SITE.shortDescription}
           </p>
 
-          <div className="mt-2 flex flex-wrap items-center justify-center gap-3 md:justify-start">
-            <Button variant="secondary" href="#experiences">
+          <div className="mt-2 flex w-full flex-col items-stretch gap-3 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center sm:justify-center md:justify-start">
+            <Button variant="secondary" href="#experiences" className="w-full sm:w-auto">
               {CTA_LABELS.seeExperiences}
             </Button>
-            <Button variant="ghost" href={waUrl} target="_blank" rel="noopener noreferrer">
+            <Button variant="ghost" href={waUrl} target="_blank" rel="noopener noreferrer" className="w-full sm:w-auto">
               {CTA_LABELS.whatsapp}
             </Button>
           </div>
@@ -237,13 +237,16 @@ export function Hero() {
           </div>
         </div>
 
-        {/* ── Mobile: dois vídeos lado a lado abaixo do texto ─── */}
-        <div className="grid h-52 grid-cols-2 gap-2 px-2 pb-2 md:hidden">
-          <div className="overflow-hidden rounded-xl">
+        {/* ── Mobile: três vídeos em grade compacta ─── */}
+        <div className="grid h-44 grid-cols-2 gap-2 px-2 pb-3 sm:h-52 md:hidden">
+          <div className="col-span-2 overflow-hidden rounded-xl">
             <MosaicVideo item={MOSAIC[0]} onClick={() => setActive(MOSAIC[0])} />
           </div>
           <div className="overflow-hidden rounded-xl">
             <MosaicVideo item={MOSAIC[1]} onClick={() => setActive(MOSAIC[1])} />
+          </div>
+          <div className="overflow-hidden rounded-xl">
+            <MosaicVideo item={MOSAIC[2]} onClick={() => setActive(MOSAIC[2])} />
           </div>
         </div>
       </motion.div>

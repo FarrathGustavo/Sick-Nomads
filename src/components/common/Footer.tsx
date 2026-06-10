@@ -148,19 +148,19 @@ export function Footer() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-40px" }}
           transition={{ duration: 0.5, delay: 0.1 }}
-          className="grid grid-cols-1 gap-10 md:grid-cols-[1fr_auto_1fr] md:items-start md:gap-6 lg:gap-10"
+          className="grid grid-cols-1 gap-8 md:grid-cols-[1fr_auto_1fr] md:items-start md:gap-6 lg:gap-10"
         >
           {/* COLUNA 1: Navegação — alinhada à direita da “metade” esquerda (rumo ao centro) */}
           <div className="flex w-full flex-col items-center md:max-w-none md:items-end md:pr-2">
             <p className="mb-4 w-full max-w-[200px] text-center text-[10px] font-bold uppercase tracking-[0.25em] text-[#FFD700] font-sans md:text-left">
               Navegação
             </p>
-            <ul className="flex w-full max-w-[200px] flex-col gap-2.5 text-center font-sans text-sm md:text-left">
+            <ul className="flex w-full max-w-[200px] flex-col items-center gap-2.5 text-center font-sans text-sm md:items-start md:text-left">
               {NAV_ITEMS.map((item) => (
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    className="group inline-flex items-center gap-2 text-white/80 transition-colors hover:text-[#FFD700]"
+                    className="group inline-flex items-center justify-center gap-2 text-white/80 transition-colors hover:text-[#FFD700] md:justify-start"
                   >
                     <span
                       className="block h-px w-2 bg-[#FFD700]/50 transition-all group-hover:w-5 group-hover:bg-[#FFD700]"
@@ -173,8 +173,8 @@ export function Footer() {
             </ul>
           </div>
 
-          {/* COLUNA 2: Cartão — coluna central “auto”, sempre no eixo do ornamento acima */}
-          <div className="flex w-full max-w-[min(600px,100%)] justify-self-center md:w-auto">
+          {/* COLUNA 2: Cartão — centralizado no mobile, eixo central no desktop */}
+          <div className="flex w-full justify-center md:justify-self-center">
             <motion.div
               initial={{ opacity: 0, y: 20, rotateY: -8 }}
               whileInView={{ opacity: 1, y: 0, rotateY: 0 }}
@@ -187,7 +187,7 @@ export function Footer() {
                 scale: 1.03,
                 transition: { duration: 0.5, ease: [0.16, 1, 0.3, 1] },
               }}
-              className="group relative"
+              className="group relative w-full max-w-[min(600px,calc(100vw-2rem))] md:max-w-none"
               style={{ perspective: "1200px", transformStyle: "preserve-3d" }}
             >
               {/* Glow amarelo atrás do cartão */}

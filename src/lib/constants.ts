@@ -90,14 +90,6 @@ export const EXPERIENCE_DESTINATIONS: ExperienceCard[] = [
   },
 
   {
-    title: "Chapada dos Guimarães — Rapel & Canyoning",
-    image: "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=900&q=85",
-    alt: "Cânion com cachoeira na Chapada dos Guimarães",
-    caption:
-      "Descidas em cachoeiras, trilhas de borda de cânion e mergulhos em piscinas naturais — aventura vertical no coração do Brasil com guias especializados e ritmo sob medida para o grupo.",
-    category: "esportiva",
-  },
-  {
     title: "El Salvador — Surf & Vulcões",
     image: "/images/experiences/el-salvador.jpg",
     alt: "Ondas perfeitas de Punta Roca em El Salvador com vulcão ao fundo",
@@ -159,7 +151,7 @@ export const TRAVEL_IDEAS: TravelIdea[] = [
     image: "/images/possibilidades/patagonia.jpg",
     alt: "Torres del Paine na Patagônia",
     tags: ["Trekking", "Natureza", "Aventura"],
-    duration: "12–18 dias",
+    duration: "7–10 dias",
   },
   {
     title: "Peru & Machu Picchu",
@@ -195,10 +187,10 @@ export const TRAVEL_IDEAS: TravelIdea[] = [
     title: "Indonésia",
     subtitle: "Bali • Komodo • Raja Ampat",
     description:
-      "Terraços de arroz que descem montanhas, vulcões ativos ao amanhecer e o mar mais rico em vida que você já viu. A Indonésia tem 17 mil ilhas — cada uma com seu ritmo, sua comida e seu jeito de te surpreender. Roteiros que fogem do circuito badalado e entram fundo na cultura local.",
+      "Uluwatu é conhecido como um dos templos do surf — falésias de calcário caindo direto no mar e ondas que atraem surfistas do mundo inteiro. Some a isso terraços de arroz que descem montanhas, vulcões ativos ao amanhecer e o mar mais rico em vida que você já viu. A Indonésia tem 17 mil ilhas — cada uma com seu ritmo, sua comida e seu jeito de te surpreender. Roteiros que fogem do circuito badalado e entram fundo na cultura local.",
     image: "/images/possibilidades/indonesia.jpg",
-    alt: "Terraços de arroz em Bali, Indonésia",
-    tags: ["Cultura", "Natureza", "Mergulho"],
+    alt: "Falésia de Uluwatu com ondas ao fundo, Bali, Indonésia",
+    tags: ["Natureza", "Surf", "Cultura"],
     duration: "14–21 dias",
   },
   // Slot reservado — destino a definir pelo cliente

@@ -36,7 +36,7 @@ const ITEMS: Testimonial[] = [
     rating: 5,
     initials: "GQ",
     avatarBg: "from-[#FFD700] to-[#F6A619]",
-    image: "/images/experiences/costa-rica.jpg",
+    image: "/images/testimonials/guilherme-costa-rica.jpg",
   },
   {
     quote:
@@ -46,18 +46,17 @@ const ITEMS: Testimonial[] = [
     rating: 5,
     initials: "AR",
     avatarBg: "from-[#646a26] to-[#8a9434]",
-    image: "/images/experiences/el-salvador.jpg",
+    image: "/images/testimonials/alexandre-el-salvador.jpg",
   },
   {
     quote:
-      "A Sick Nomads mistura planejamento sério com aquela vibe de estrada que a gente quer repetir.",
-    name: "Camila & Bruno",
-    role: "Chapada",
+      "Fiz minha viagem pra Punta Cana com a agência Sick Nomads e só tenho elogios. Desde o início recebi várias cotações de hotel e voo, tudo com preço muito bom. Fechei também o transfer aeroporto-hotel e deu tudo certo. O grande diferencial foi o atendimento. Foi atencioso do início ao fim da viagem, sempre mandando mensagem pra saber se estava tudo bem e respondendo qualquer dúvida na hora. Senti que estava realmente atento comigo o tempo todo. O acompanhamento foi completo em cada etapa da viagem. Recomendo demais pela atenção, preço e suporte.",
+    name: "Matheus e Juliana",
+    role: "Punta Cana",
     rating: 5,
-    initials: "C&B",
-    avatarBg: "from-[#1f4e2c] to-[#2d6b3e]",
-    // TODO: substituir por foto real → /images/testimonials/camila-bruno-chapada.jpg
-    image: "/images/possibilidades/chapada-diamantina.jpg",
+    initials: "MJ",
+    avatarBg: "from-[#BC5217] to-[#ff5a12]",
+    image: "/images/testimonials/matheus-juliana-punta-cana.jpg",
   },
   {
     quote:
@@ -72,14 +71,13 @@ const ITEMS: Testimonial[] = [
   },
   {
     quote:
-      "Pavones no nascer do sol, conversa boa na varanda e roteiro que não tinha um dia perdido. É viagem que gruda.",
-    name: "Letícia S.",
-    role: "Costa Rica",
+      "Nossa viagem com a Sick foi uma experiência totalmente diferente do que já vivenciei com agências de viagem — o principal ponto foi a proximidade com a agência e a personalização da nossa experiência! O Zé nos ajudou em tudo que precisávamos, mas além disso criou um roteiro pensando nos nossos gostos e rotina, escolhendo fornecedores que fossem a nossa cara! Recomendo de olhos fechados! Ansiosos pra próxima experiência!",
+    name: "Fernanda e Matheus",
+    role: "Fernando de Noronha",
     rating: 5,
-    initials: "LS",
-    avatarBg: "from-[#BC5217] to-[#ff5a12]",
-    // TODO: substituir por foto real da Letícia → /images/testimonials/leticia-costa-rica.jpg
-    image: "/images/experiences/costa-rica.jpg",
+    initials: "A",
+    avatarBg: "from-[#0e7c86] to-[#16c2e0]",
+    image: "/images/testimonials/assaid-noronha.jpg",
   },
 ];
 
@@ -104,9 +102,11 @@ function TestimonialFront({
   isActive: boolean;
   showFlipHint: boolean;
 }) {
+  /* Depoimentos longos usam fonte menor para caber sem estourar o card */
+  const isLong = t.quote.length > 300;
   return (
     <div
-      className={`relative h-full w-full overflow-hidden rounded-3xl border bg-white p-5 transition-shadow duration-500 sm:p-7 md:p-8 ${
+      className={`relative flex h-full w-full flex-col overflow-hidden rounded-3xl border bg-white p-5 transition-shadow duration-500 sm:p-7 md:p-8 ${
         isActive
           ? "border-black/5 shadow-[0_30px_80px_-20px_rgba(0,0,0,0.35)]"
           : "border-black/10 shadow-[0_15px_40px_-15px_rgba(0,0,0,0.25)]"
@@ -150,15 +150,17 @@ function TestimonialFront({
       )}
 
       {/* Estrelas */}
-      <div className="mb-4 flex items-center gap-0.5">
+      <div className="mb-4 flex shrink-0 items-center gap-0.5">
         {[...Array(t.rating)].map((_, i) => (
           <FaStar key={i} className="h-4 w-4 text-[#FFD700]" />
         ))}
       </div>
 
-      {/* Quote */}
+      {/* Quote — ocupa o espaço disponível e rola se for muito longo */}
       <p
-        className="pb-24 text-sm leading-relaxed text-ink/90 sm:pb-28 sm:text-base md:text-lg"
+        className={`min-h-0 flex-1 overflow-y-auto pr-1 leading-relaxed text-ink/90 ${
+          isLong ? "text-xs sm:text-sm md:text-base" : "text-sm sm:text-base md:text-lg"
+        }`}
         style={{
           fontFamily:
             "var(--font-display), var(--font-serif), system-ui, sans-serif",
@@ -167,8 +169,8 @@ function TestimonialFront({
         &ldquo;{t.quote}&rdquo;
       </p>
 
-      {/* Autor — fixo no rodapé */}
-      <div className="absolute inset-x-5 bottom-5 flex items-center gap-3 border-t border-black/5 pt-4 sm:inset-x-7 sm:bottom-6 sm:pt-5 md:inset-x-8">
+      {/* Autor — rodapé em fluxo normal (nunca sobrepõe o texto) */}
+      <div className="mt-4 flex shrink-0 items-center gap-3 border-t border-black/5 pt-4 sm:mt-5 sm:pt-5">
         <div
           className={`relative flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-gradient-to-br ${t.avatarBg} text-sm font-bold text-white shadow-lg ring-2 ring-white`}
           style={{

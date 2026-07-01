@@ -130,7 +130,7 @@ export function HowItWorks() {
             >
               <p className="text-base leading-loose text-white/80 font-sans sm:text-lg">
                 Antes de virar empresa, a Sick Nomads era uma forma de viajar. Uma recusa ao turismo
-                de massa, ao selfie no ponto famoso, ao pacote que transforma destino em cenário. A
+                de massa, à selfie no ponto famoso, ao pacote que transforma destino em cenário. A
                 proposta é simples: conexões reais, imersão cultural de verdade e um olhar que
                 respeita o lugar e as pessoas que nele vivem.
               </p>
@@ -147,7 +147,7 @@ export function HowItWorks() {
                   color: "#FFD700",
                 }}
               >
-                Não ser turista — ser viajante.
+                Não seja um turista, seja um viajante.
               </motion.p>
             </motion.div>
 

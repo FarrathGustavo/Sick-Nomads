@@ -115,7 +115,11 @@ export function Experiences() {
         {/* Grid de cards */}
         <motion.div
           layout
-          className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3"
+          className={`grid gap-5 ${
+            filter === "esportiva"
+              ? "grid-cols-1 sm:grid-cols-2 lg:grid-cols-2"
+              : "grid-cols-1 sm:grid-cols-2 lg:grid-cols-3"
+          }`}
         >
           <AnimatePresence mode="popLayout">
             {visible.map((dest, idx) => (
@@ -126,9 +130,15 @@ export function Experiences() {
                 animate={{ opacity: 1, scale: 1, y: 0 }}
                 exit={{ opacity: 0, scale: 0.94, y: -10 }}
                 transition={{ duration: 0.35, delay: idx * 0.06, ease: "easeOut" }}
-                className="group overflow-hidden rounded-2xl bg-white shadow-lg hover:shadow-2xl transition-shadow"
+                className={`group overflow-hidden rounded-2xl bg-white shadow-lg hover:shadow-2xl transition-shadow ${
+                  filter === "esportiva" ? "scale-[1.03]" : ""
+                }`}
               >
-                <div className="relative aspect-[4/3] overflow-hidden bg-gray-200">
+                <div
+                  className={`relative overflow-hidden bg-gray-200 ${
+                    filter === "esportiva" ? "aspect-[3/2]" : "aspect-[4/3]"
+                  }`}
+                >
                   <Image
                     src={dest.image}
                     alt={dest.alt}
@@ -147,16 +157,22 @@ export function Experiences() {
                   )}
                 </div>
 
-                <div className="p-5">
+                <div className={`p-5 ${filter === "esportiva" ? "sm:p-6" : ""}`}>
                   <h3
-                    className="mb-1.5 text-lg font-bold text-[#1a1f16]"
+                    className={`mb-1.5 font-bold text-[#1a1f16] ${
+                      filter === "esportiva" ? "text-lg sm:text-xl" : "text-lg"
+                    }`}
                     style={{
                       fontFamily: "var(--font-display), var(--font-serif), system-ui, sans-serif",
                     }}
                   >
                     {dest.title}
                   </h3>
-                  <p className="text-[13px] text-[#646a26] font-sans leading-relaxed">
+                  <p
+                    className={`text-[#646a26] font-sans leading-relaxed ${
+                      filter === "esportiva" ? "text-sm" : "text-[13px]"
+                    }`}
+                  >
                     {dest.caption}
                   </p>
                 </div>

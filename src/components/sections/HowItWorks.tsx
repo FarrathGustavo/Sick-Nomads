@@ -33,7 +33,7 @@ export function HowItWorks() {
       {/* ── Foto de fundo (Noronha) com parallax ──────────────── */}
       <motion.div
         className="absolute inset-0 will-change-transform"
-        style={{ y: bgY, scale: 1.12 }}
+        style={{ y: bgY, scale: 1.04 }}
         aria-hidden
       >
         <Image
@@ -41,6 +41,7 @@ export function HowItWorks() {
           alt=""
           fill
           priority
+          quality={92}
           className="object-cover object-center"
           sizes="100vw"
         />
@@ -199,8 +200,9 @@ export function HowItWorks() {
                   src={FOUNDER_PHOTO}
                   alt={`${CONTACT.founderName} — fundador da Sick Nomads`}
                   fill
+                  quality={92}
                   className="object-cover object-top"
-                  sizes="(max-width: 1024px) 256px, 320px"
+                  sizes="(max-width: 1024px) 320px, 384px"
                 />
 
                 {/* Gradient na base do card */}

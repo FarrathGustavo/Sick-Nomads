@@ -143,9 +143,10 @@ export function Experiences() {
                     src={dest.image}
                     alt={dest.alt}
                     fill
-                    className="object-cover transition-transform duration-500 group-hover:scale-110"
-                    sizes="(max-width:640px) 100vw, (max-width:1024px) 50vw, 33vw"
-                    priority={idx === 0}
+                    quality={92}
+                    className="object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                    priority={idx < 3}
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
 

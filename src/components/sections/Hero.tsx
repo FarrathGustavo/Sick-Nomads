@@ -11,11 +11,12 @@ import { Logo } from "@/components/common/Logo";
 /* Filtro CSS: compensa achatamento e perda de saturação do codec */
 const VF = "contrast(1.10) saturate(1.28) brightness(1.04)";
 
-/* Um clip representativo de cada destino */
+/* Quatro clips em grade 2×2 — células iguais evitam esticar demais um único vídeo */
 const MOSAIC = [
-  { src: "/videos/experiences/noronha-2.mp4",    label: "Fernando de Noronha", country: "Brasil" },
+  { src: "/videos/experiences/noronha-1.mp4",    label: "Fernando de Noronha", country: "Brasil" },
   { src: "/videos/experiences/costa-rica-1.mp4", label: "Costa Rica",          country: "Américas" },
-  { src: "/videos/experiences/china-3.mp4",      label: "China & Macau",       country: "Ásia" },
+  { src: "/videos/experiences/china-3.mp4",      label: "China | Hong Kong",   country: "Ásia" },
+  { src: "/videos/experiences/china-1.mp4",      label: "China | Hong Kong",   country: "Ásia" },
 ] as const;
 
 type MosaicItem = typeof MOSAIC[number];
@@ -41,7 +42,7 @@ function MosaicVideo({
         loop
         playsInline
         preload="auto"
-        className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+        className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
         style={{ filter: VF }}
       />
       {/* gradiente de legibilidade no rodapé do clip */}
@@ -217,37 +218,22 @@ export function Hero() {
         transition={{ duration: 0.7, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
         className="relative flex-1 md:min-h-[100svh]"
       >
-        {/* ── Desktop: grade assimétrica ──────────────────────── */}
-        <div className="hidden h-full w-full gap-2 p-2 md:grid"
-          style={{ gridTemplateRows: "60% 40%", gridTemplateColumns: "1fr 1fr" }}
-        >
-          {/* Vídeo 1 — ocupa a largura toda, linha de cima */}
-          <div className="col-span-2 overflow-hidden rounded-2xl">
-            <MosaicVideo item={MOSAIC[0]} onClick={() => setActive(MOSAIC[0])} />
-          </div>
-
-          {/* Vídeo 2 — inferior esquerdo */}
-          <div className="overflow-hidden rounded-2xl">
-            <MosaicVideo item={MOSAIC[1]} onClick={() => setActive(MOSAIC[1])} />
-          </div>
-
-          {/* Vídeo 3 — inferior direito */}
-          <div className="overflow-hidden rounded-2xl">
-            <MosaicVideo item={MOSAIC[2]} onClick={() => setActive(MOSAIC[2])} />
-          </div>
+        {/* ── Desktop: grade 2×2 igual ────────────────────────── */}
+        <div className="hidden h-full w-full grid-cols-2 grid-rows-2 gap-2 p-2 md:grid">
+          {MOSAIC.map((item) => (
+            <div key={item.src} className="overflow-hidden rounded-2xl">
+              <MosaicVideo item={item} onClick={() => setActive(item)} />
+            </div>
+          ))}
         </div>
 
-        {/* ── Mobile: três vídeos em grade compacta ─── */}
-        <div className="grid h-44 grid-cols-2 gap-2 px-2 pb-3 sm:h-52 md:hidden">
-          <div className="col-span-2 overflow-hidden rounded-xl">
-            <MosaicVideo item={MOSAIC[0]} onClick={() => setActive(MOSAIC[0])} />
-          </div>
-          <div className="overflow-hidden rounded-xl">
-            <MosaicVideo item={MOSAIC[1]} onClick={() => setActive(MOSAIC[1])} />
-          </div>
-          <div className="overflow-hidden rounded-xl">
-            <MosaicVideo item={MOSAIC[2]} onClick={() => setActive(MOSAIC[2])} />
-          </div>
+        {/* ── Mobile: quatro vídeos do mesmo tamanho ─── */}
+        <div className="grid grid-cols-2 gap-2 px-2 pb-3 md:hidden">
+          {MOSAIC.map((item) => (
+            <div key={item.src} className="aspect-[3/4] overflow-hidden rounded-xl">
+              <MosaicVideo item={item} onClick={() => setActive(item)} />
+            </div>
+          ))}
         </div>
       </motion.div>
 

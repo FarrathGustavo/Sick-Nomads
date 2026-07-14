@@ -153,8 +153,9 @@ export function Possibilidades() {
                     src={idea.image}
                     alt={idea.alt}
                     fill
+                    quality={92}
                     className="object-cover"
-                    sizes="(max-width:640px) 80vw, 55vw"
+                    sizes="(max-width: 640px) 90vw, (max-width: 1280px) 60vw, 55vw"
                     priority={i === 0}
                   />
 

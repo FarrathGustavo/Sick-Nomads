@@ -81,7 +81,7 @@ export const EXPERIENCE_DESTINATIONS: ExperienceCard[] = [
     category: "esportiva",
   },
   {
-    title: "China & Macau",
+    title: "China | Hong Kong",
     image: "/images/experiences/china.jpg",
     alt: "Skyline de Macau à noite com a Torre de Macau iluminada",
     caption:

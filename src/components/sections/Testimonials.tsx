@@ -223,7 +223,8 @@ function TestimonialBack({ t }: { t: Testimonial }) {
         src={t.image}
         alt={`Foto da viagem de ${t.name} para ${t.role}`}
         fill
-        sizes="360px"
+        quality={92}
+        sizes="(max-width: 640px) 90vw, 720px"
         className="object-cover"
       />
 

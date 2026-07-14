@@ -15,6 +15,10 @@ const nextConfig: NextConfig = {
   },
   images: {
     formats: ["image/avif", "image/webp"],
+    /** Nitidez melhor em cards e fundos em telas retina (padrão Next: 75). */
+    qualities: [75, 92],
+    deviceSizes: [640, 750, 828, 1080, 1200, 1920, 2048],
+    imageSizes: [256, 384, 512, 640, 750, 828, 1080, 1200],
     remotePatterns: [
       { protocol: "https", hostname: "images.unsplash.com", pathname: "/**" },
       { protocol: "https", hostname: "images.pexels.com", pathname: "/**" },
